@@ -455,7 +455,11 @@ function editMeeting(id, dateKey) {
   mine.forEach(t => addTaskRow(t)); if (!mine.length) addTaskRow();
 }
 function leaveEdit(next) { if (dirty && !confirm('작성 중인 내용을 버릴까요?')) return; dirty = false; next(); }
-function autoGrow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+function autoGrow(t) {
+  const y = window.scrollY; // 높이를 'auto'로 줄이는 순간 페이지가 짧아져 스크롤이 위로 밀리므로 복원
+  t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px';
+  if (window.scrollY !== y) window.scrollTo(0, y);
+}
 function addTaskRow(t) {
   t = t || {};
   const div = document.createElement('div'); div.className = 'nt'; div.dataset.id = t.id || '';
